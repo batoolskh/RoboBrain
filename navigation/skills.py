@@ -15,6 +15,7 @@ DEFAULTS = {
     "size": 600, "fov": 90,
     "n_views": 60,          # viewpoints while exploring
     "seed": 42,
+    "random_spawn": True,  # shuffle objects at start (False for ProcTHOR houses)
     "conf": 0.5,            # YOLO threshold while exploring
     "verify_conf": 0.25,    # lower threshold when confirming an object we expect to see
     "reach": 1.3,           # max distance (m) to interact with an object
@@ -33,7 +34,8 @@ class Robot:
         self.loc = ObjectLocalizer(YOLO(cfg["model"]), cfg["size"], cfg["size"], cfg["fov"], cfg["conf"])
         self.c = Controller(scene=cfg["scene"], width=cfg["size"], height=cfg["size"],
                             fieldOfView=cfg["fov"], renderDepthImage=True, gridSize=0.25)
-        self.c.step(action="InitialRandomSpawn", randomSeed=cfg["seed"], forceVisible=True)
+        if cfg["random_spawn"]:
+            self.c.step(action="InitialRandomSpawn", randomSeed=cfg["seed"], forceVisible=True)
         self.positions = self.c.step(action="GetReachablePositions").metadata["actionReturn"]
         self.grid = GridMap(self.positions)
         self.map = ObjectMap(merge_dist=0.3, min_sightings=2)
