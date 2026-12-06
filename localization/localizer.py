@@ -61,14 +61,17 @@ class ObjectLocalizer:
 class ObjectMap:
     """Fuses detections from many frames into one entry per real object."""
 
-    def __init__(self, merge_dist=0.3, min_sightings=2):
+    def __init__(self, merge_dist=0.3, min_sightings=2, merge_by_cls=None):
         self.merge_dist = merge_dist        # detections closer than this (m) = same object
+        self.merge_by_cls = merge_by_cls or {}   # bigger distance for big furniture
         self.min_sightings = min_sightings  # seen fewer times = probably a false detection
         self.objects = []
 
     def add(self, det):
+        dist = self.merge_by_cls.get(det["cls"], self.merge_dist)
         for obj in self.objects:
-            if obj["cls"] == det["cls"] and math.dist(obj["position"], det["position"]) < self.merge_dist:
+            if obj["cls"] == det["cls"] and math.dist(obj["position"], det["position"]) < dist:
+            
                 n = obj["sightings"]
                 obj["position"] = tuple((p * n + q) / (n + 1)
                                         for p, q in zip(obj["position"], det["position"]))
