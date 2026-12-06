@@ -434,3 +434,54 @@ button, select, input { font: inherit; color: inherit; }
   .camera { width: 34%; }
 }
 
+/* ---------- house: rooms on the map ---------- */
+.room-shape {
+  fill: color-mix(in srgb, var(--panel) 70%, transparent);
+  stroke: var(--muted); stroke-width: 4; stroke-linejoin: round;
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+.room.active .room-shape { fill: var(--accent-soft); stroke: var(--lamp); }
+.room-label {
+  fill: var(--muted); font-size: 30px; font-weight: 600; text-anchor: middle;
+  opacity: 0.55; font-family: inherit; pointer-events: none;
+}
+.here { color: var(--lamp); font-weight: 500; }
+
+/* ---------- map on its own, camera + found objects beside it ---------- */
+.world-split {
+  flex: 1; min-height: 0; display: grid; gap: 14px;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+}
+.world .map-wrap { min-height: 0; }
+
+.camera-panel { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
+.camera {
+  position: static; width: auto; margin: 0; flex-shrink: 0;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+  overflow: hidden; box-shadow: var(--card-shadow);
+}
+.camera img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.camera-empty {
+  aspect-ratio: 1; display: grid; place-items: center; padding: 24px; text-align: center;
+  color: var(--muted); background: var(--robot-bubble);
+}
+.camera figcaption { padding: 8px 12px; font-size: 13px; }
+
+.found {
+  margin: 0; padding: 12px; flex-shrink: 0;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--card-shadow);
+}
+.found p { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.found-list { display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; }
+.tag {
+  font-size: 12.5px; padding: 3px 10px; border-radius: 999px;
+  background: var(--robot-bubble); border: 1px solid var(--line);
+}
+
+/* narrower screens: map on top, camera under it */
+@media (max-width: 1300px) {
+  .world-split { grid-template-columns: 1fr; overflow-y: auto; }
+  .world .map-wrap { min-height: 380px; }
+  .camera-panel { overflow: visible; display: grid; grid-template-columns: minmax(0, 260px) 1fr; align-items: start; }
+}
+

@@ -50,14 +50,16 @@ function statusOf(s) {
 }
 
 /* Floor plan: furniture, items, the robot with its field of view, and its path (units: cm) */
-function FloorMap({ map, trail, target, t }) {
+function FloorMap({ map, trail, target, currentRoom, t }) {
   const [hover, setHover] = useState(null);
   if (!map) return <div className="map-empty">{t.mapEmpty}</div>;
 
-  // frame the map on this room only: its objects + the robot (not the old path)
-  const pts = [...map.objects.map((o) => [o.position[0], o.position[2]]), [map.robot.x, map.robot.z]];
+  // frame the map: the rooms (in a house), or this room's objects + the robot
+  const rooms = map.rooms || [];
+  const pts = [...map.objects.map((o) => [o.position[0], o.position[2]]),
+               [map.robot.x, map.robot.z], ...rooms.flatMap((r) => r.polygon)];
   const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]);
-  const pad = 0.8;
+  const pad = rooms.length ? 0.3 : 0.8;
   const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad;
   const minZ = Math.min(...zs) - pad, maxZ = Math.max(...zs) + pad;
   const X = (x) => (x - minX) * 100;
@@ -72,6 +74,16 @@ function FloorMap({ map, trail, target, t }) {
 
   return (
     <svg className="map-svg" viewBox={`0 0 ${(maxX - minX) * 100} ${(maxZ - minZ) * 100}`}>
+    {rooms.map((r, i) => {
+        const cx = r.polygon.reduce((s, p) => s + p[0], 0) / r.polygon.length;
+        const cz = r.polygon.reduce((s, p) => s + p[1], 0) / r.polygon.length;
+        return (
+          <g key={`room-${i}`} className={`room ${r.type === currentRoom ? "active" : ""}`}>
+            <polygon className="room-shape" points={r.polygon.map(([x, z]) => `${X(x)},${Y(z)}`).join(" ")} />
+            <text className="room-label" x={X(cx)} y={Y(cz)}>{t.roomTypes[r.type] ?? r.type}</text>
+          </g>
+        );
+      })}
       {path.length > 1 && (
         <polyline className="trail" points={path.map(([x, z]) => `${X(x)},${Y(z)}`).join(" ")} />
       )}
@@ -327,7 +339,10 @@ export default function App() {
               aria-label={t.menu} title={`${t.menu} (Ctrl+B)`}>
               <Icon name="panel" />
             </button>
-            <div className="room-title">{current ? current[lang] : t.noRoom}</div>
+            <div className="room-title">
+              {current ? current[lang] : t.noRoom}
+              {status?.room && <span className="here"> · {t.roomTypes[status.room] ?? status.room}</span>}
+            </div>
             <div className={`chip chip-${st.tone}`}><span className="dot" />{t.status[st.key]}</div>
           </header>
           {progress !== null && (
@@ -407,27 +422,41 @@ export default function App() {
 
             {showMap && (
               <section className="world" aria-label={t.room}>
-                <div className="map-wrap">
-                  <FloorMap map={map} trail={trail} target={target} t={t} />
-                  {map && (
-                    <div className="legend">
-                      <span><i className="lg big" />{t.legendFurniture}</span>
-                      <span><i className="lg small" />{t.legendItems}</span>
-                      <span><i className="lg bot" />{t.legendRobot}</span>
-                    </div>
-                  )}
-                  {ready && frame && (
+                <div className="world-split">
+                  {/* the floor plan, on its own */}
+                  <div className="map-wrap">
+                    <FloorMap map={map} trail={trail} target={target} currentRoom={status?.room} t={t} />
+                    {map && (
+                      <div className="legend">
+                        <span><i className="lg big" />{t.legendFurniture}</span>
+                        <span><i className="lg small" />{t.legendItems}</span>
+                        <span><i className="lg bot" />{t.legendRobot}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* beside it: what the robot sees + what it found */}
+                  <div className="camera-panel">
                     <figure className="camera">
-                      <img src={frame} alt={t.camera} />
-                      <figcaption><span className="live">{t.live}</span>{t.camera}</figcaption>
+                      {ready && frame
+                        ? <img src={frame} alt={t.camera} />
+                        : <div className="camera-empty">{t.cameraEmpty}</div>}
+                      <figcaption>
+                        {ready && <span className="live">{t.live}</span>}
+                        {t.camera}
+                      </figcaption>
                     </figure>
-                  )}
+
+                    {status?.objects?.length > 0 && (
+                      <div className="found">
+                        <p>{t.found(status.objects.length)}</p>
+                        <div className="found-list">
+                          {status.objects.map((o) => <span key={o} className="tag">{o}</span>)}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
-                {status?.objects?.length > 0 && (
-                  <p className="found">
-                    {t.found(status.objects.length)}: <bdi>{status.objects.join(lang === "ar" ? "، " : ", ")}</bdi>
-                  </p>
-                )}
               </section>
             )}
           </main>

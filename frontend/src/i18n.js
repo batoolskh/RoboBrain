@@ -1,5 +1,6 @@
 // All interface text in Arabic and English
 export const ROOMS = [
+  { id: "house_69", ar: "البيت", en: "House", icon: "home"},
   { id: "FloorPlan201", ar: "غرفة الأعدة", en: "Living room", icon: "sofa" },
   { id: "FloorPlan1", ar: " 1 المطبخ", en: "Kitchen", icon: "pot" },
   { id: "FloorPlan5", ar: "المطبخ 2", en: "Kitchen 2", icon: "pot" },
@@ -7,6 +8,7 @@ export const ROOMS = [
 
 export const STRINGS = {
   ar: {
+    roomTypes: { LivingRoom: "غرفة القعدة", Kitchen: "المطبخ", Bedroom: "غرفة النوم", Bathroom: "الحمّام" },
     welcomeTitle: "أهلاً وسهلاً بك في منزلك",
     welcomeSub: "أنا روبوتك المنزلي. اطلب مني أي شي من البيت، بالكتابة أو بصوتك.",
     start: "يلّا نبلّش",
@@ -60,6 +62,7 @@ export const STRINGS = {
     actions: { bring: "جيب", water: "جيب مي بـ", turn_on: "شغّل", turn_off: "طفّي" },
   },
   en: {
+    roomTypes: { LivingRoom: "Living room", Kitchen: "Kitchen", Bedroom: "Bedroom", Bathroom: "Bathroom" },
     welcomeTitle: "Welcome home",
     welcomeSub: "I'm your home robot. Ask me for anything around the house, by typing or with your voice.",
     start: "Let's start",
