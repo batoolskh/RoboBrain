@@ -1,5 +1,4 @@
 """Explore every room of a ProcTHOR house and build an object map with room names.
-Step A: the robot teleports between viewpoints (walking with A* comes next).
 Usage: python build_house_map.py [house_number]
 """
 import os, sys, json, math, time
@@ -12,7 +11,7 @@ ROOT = os.path.expanduser("~/RoboBrain")
 sys.path.append(os.path.join(ROOT, "localization"))
 from localizer import ObjectLocalizer, ObjectMap
 
-HOUSE = int(sys.argv[1]) if len(sys.argv) > 1 else 5
+HOUSE = int(sys.argv[1]) if len(sys.argv) > 1 else 69
 W = H = 600
 SPACING = 1.5   # meters between viewpoints inside a room
 CLOSED = ("Fridge", "Drawer", "Cabinet", "Microwave", "Safe")
@@ -59,9 +58,11 @@ def hidden(o):
 house = prior.load_dataset("procthor-10k")["train"][HOUSE]
 c = Controller(scene=house, width=W, height=H, fieldOfView=90,
                gridSize=0.25, renderDepthImage=True)
-model = YOLO(os.path.join(ROOT, "object-detection/models/best_v3.pt"))
-loc = ObjectLocalizer(model, W, H, fov=90)
-omap = ObjectMap()
+model = YOLO(os.path.join(ROOT, "object-detection/models/best_v4.pt"))
+loc = ObjectLocalizer(model, W, H, conf=0.3)
+BIG = {"DiningTable": 1.0, "CounterTop": 2.0, "Fridge": 1.0, "Sofa": 1.5,
+       "ArmChair": 1.0, "CoffeeTable": 1.0, "Television": 1.0, "GarbageCan": 0.6}
+omap = ObjectMap(merge_by_cls=BIG)
 reach = c.step("GetReachablePositions").metadata["actionReturn"]
 
 # ---------- explore ----------

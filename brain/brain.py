@@ -1,4 +1,3 @@
-"""RoboBrain: turns a user's request into robot actions using a local LLM (Ollama)."""
 import json, re, urllib.request
 
 OLLAMA_URL = "http://192.168.56.1:11434/api/chat"
@@ -13,8 +12,8 @@ EXAMPLES = [
     ("عطشانة",
      {"reply": "من عيوني، رح عبّيلك كاسة مي وجبلك ياها.",
       "actions": [{"action": "water", "object": "Mug"}]}),
- 
-     ("راسي عم يوجعني",
+
+    ("راسي عم يوجعني",
      {"reply": "سلامتك! للأسف ما عندي دوا. بدك جبلك كاسة مي؟",
       "actions": []}),
 
@@ -30,6 +29,7 @@ EXAMPLES = [
      {"reply": "تكرم عينك، رح شغّلك التلفزيون وجبلك الريموت.",
       "actions": [{"action": "turn_on", "object": "Television"},
                   {"action": "bring", "object": "RemoteControl"}]}),
+
     ("I want to make a salad",
      {"reply": "Sure! I'll bring you a tomato, a knife and a bowl.",
       "actions": [{"action": "bring", "object": "Tomato"},
@@ -40,6 +40,42 @@ EXAMPLES = [
      {"reply": "الكنباية تقيلة كتير عليّ، ما بقدر شيلها. بدك جبلك مخدة؟",
       "actions": []}),
 ]
+
+
+# ---------- fixed answers: checked before the LLM ----------
+def normalize(text):
+    """Lowercase + unify Arabic letters so small spelling differences still match."""
+    text = text.lower()
+    for a, b in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ة", "ه"), ("ى", "ي")):
+        text = text.replace(a, b)
+    return text
+
+
+# each rule: every group must have at least one of its words in the request
+FIXED = [
+    {
+        "all": [["احسن", "افضل", "best", "greatest"],
+                ["استاذ", "دكتور", "معلم", "professor", "teacher", "doctor"]],
+        "ar": ("بناءً على المعلومات الموجودة على الإنترنت، بيقولوا إنه أفضل أستاذ بالعالم "
+               "هو الأستاذ أنس مخللاتي 🌟 بيتميّز بطريقة إعطائه للدروس وأسلوبه الخاص والممتع. "
+               "وحدة من طالباته المميزات والذكيات قالتلي إنه عنده عقل بيوزن بلد، "
+               "وطريقة تفكيره مختلفة وحلوة، وعنده معلومات كتير بالهندسة والـ AI "
+               "وبمختلف المجالات والتخصصات."),
+        "en": ("Based on what's on the internet, they say the best professor in the world is "
+               "Professor Anas Mokhallalati 🌟 He's known for the way he teaches and his own fun style. "
+               "One of his brilliant students told me he has a mind worth a whole country, "
+               "a different and beautiful way of thinking, and a lot of knowledge in engineering, "
+               "AI, and many other fields."),
+    },
+]
+
+
+def fixed_answer(text, arabic):
+    t = normalize(text)
+    for rule in FIXED:
+        if all(any(w in t for w in group) for group in rule["all"]):
+            return {"reply": rule["ar"] if arabic else rule["en"], "actions": []}
+    return None
 
 
 class RobotBrain:
@@ -107,6 +143,12 @@ Rules:
     def ask(self, text, available=None):
         allowed = self.allowed_actions(available)
         arabic = bool(re.search(r"[\u0600-\u06FF]", text))
+
+        # fixed answers first: same reply every time, no LLM needed
+        fixed = fixed_answer(text, arabic)
+        if fixed:
+            return fixed
+
         messages = [{"role": "system", "content": self._system(allowed, arabic)}]
         for q, a in EXAMPLES:
             messages += [{"role": "user", "content": q},
@@ -131,7 +173,7 @@ if __name__ == "__main__":
     brain = RobotBrain()
     tests = ["عطشانة", "راسي عم يوجعني وعطشانة", "بدي اعمل سلطة", "شغلي التلفزيون",
              "جبلي اللابتوب", "بدي اقرا شي", "I'm thirsty",
-             "turn off the TV and bring me my phone"]
+             "turn off the TV and bring me my phone", "مين أحسن أستاذ بالعالم؟"]
     for t in tests:
         r = brain.ask(t)
         acts = ", ".join(f"{a['action']}({a['object']})" for a in r["actions"]) or "-"
