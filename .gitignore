@@ -2,3 +2,9 @@ object-detection/dataset_v2/
 _pycache_/
 object-detection/dataset_v2/
 object-detection/dataset_v3/
+_pycache_/
+*.pyc
+navigation/output/
+object-detection/procthor_dataset/
+object-detection/*.zip
+object-detection/models/best_v4.pt

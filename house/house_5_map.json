@@ -1,0 +1,565 @@
+{
+  "house": 5,
+  "objects": [
+    {
+      "cls": "CounterTop",
+      "position": [
+        2.30627272838806,
+        0.9391172976838547,
+        4.9222507921346885
+      ],
+      "sightings": 5,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "ArmChair",
+      "position": [
+        7.141101274008559,
+        0.33389351826906444,
+        7.833350124651527
+      ],
+      "sightings": 13,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "Plate",
+      "position": [
+        2.2409561011379693,
+        0.9468778801867727,
+        4.744710151314855
+      ],
+      "sightings": 12,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Book",
+      "position": [
+        6.925632313339362,
+        2.1081976436509864,
+        8.172977106121287
+      ],
+      "sightings": 2,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "Television",
+      "position": [
+        9.405896854548846,
+        1.2065771302996346,
+        7.822579139889366
+      ],
+      "sightings": 25,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "Tomato",
+      "position": [
+        4.538337421928311,
+        0.8549689197912919,
+        3.4032325900181006
+      ],
+      "sightings": 25,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Bread",
+      "position": [
+        5.256655316061314,
+        0.8882117460415578,
+        2.9786225156682145
+      ],
+      "sightings": 29,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Sofa",
+      "position": [
+        9.367248852660001,
+        0.4925811920439208,
+        5.429910601392793
+      ],
+      "sightings": 15,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "Fridge",
+      "position": [
+        0.9843667637257617,
+        1.0992120729100452,
+        0.5382753066560217
+      ],
+      "sightings": 7,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Fridge",
+      "position": [
+        0.8073509040954854,
+        1.2100063196627828,
+        1.259883979184381
+      ],
+      "sightings": 10,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "GarbageCan",
+      "position": [
+        0.34523938502930046,
+        0.3965658567716632,
+        4.216736168765226
+      ],
+      "sightings": 28,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Vase",
+      "position": [
+        1.8154145677818971,
+        1.0455886182005332,
+        4.87769886028864
+      ],
+      "sightings": 36,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Bread",
+      "position": [
+        1.1415869608004592,
+        1.0236171160801693,
+        4.878116237655045
+      ],
+      "sightings": 18,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "CounterTop",
+      "position": [
+        1.7863025363761045,
+        0.9353128893636568,
+        4.747858039187884
+      ],
+      "sightings": 9,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Cup",
+      "position": [
+        0.1998972639398077,
+        1.0358815560600692,
+        5.700786340386003
+      ],
+      "sightings": 3,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Fridge",
+      "position": [
+        0.4493663851333607,
+        1.278974648273811,
+        1.2704187032367242
+      ],
+      "sightings": 8,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Vase",
+      "position": [
+        0.5073117025023817,
+        1.0342128620325939,
+        4.975301857839436
+      ],
+      "sightings": 3,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Television",
+      "position": [
+        9.025934225161548,
+        1.1808472176537126,
+        7.81299403108675
+      ],
+      "sightings": 6,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "Bowl",
+      "position": [
+        0.615747591473107,
+        0.7771087342739014,
+        6.334347892202442
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "CoffeeMachine",
+      "position": [
+        7.1638998973727785,
+        0.3268816543678989,
+        7.889384663553071
+      ],
+      "sightings": 4,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "Television",
+      "position": [
+        9.848181808101693,
+        1.1294412676909107,
+        7.813180588372043
+      ],
+      "sightings": 9,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "RemoteControl",
+      "position": [
+        4.905473223100315,
+        0.4683803932250674,
+        2.5687768161019147
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Microwave",
+      "position": [
+        9.336030630628084,
+        0.4817783746430925,
+        5.467211784083655
+      ],
+      "sightings": 5,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "Fridge",
+      "position": [
+        0.9716460969595417,
+        1.2157306596654769,
+        0.80124757569935
+      ],
+      "sightings": 11,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Bowl",
+      "position": [
+        1.5133083828807234,
+        0.9409667065218672,
+        5.078523667746745
+      ],
+      "sightings": 7,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "CounterTop",
+      "position": [
+        0.2860884299986195,
+        0.9519183434243605,
+        6.055443661498196
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Apple",
+      "position": [
+        1.8282001182325966,
+        0.9954424591154293,
+        4.78953677247948
+      ],
+      "sightings": 3,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "CounterTop",
+      "position": [
+        0.665856044440073,
+        0.9054875822648352,
+        4.60230170361705
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Apple",
+      "position": [
+        4.262053888049222,
+        0.5531823184516645,
+        4.0134562367924325
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "DiningTable",
+      "position": [
+        10.193995947277495,
+        0.21307572836967914,
+        2.221690885171378
+      ],
+      "sightings": 15,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "Microwave",
+      "position": [
+        6.791927663889964,
+        0.3996644269426666,
+        7.571149468421936
+      ],
+      "sightings": 2,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "CounterTop",
+      "position": [
+        1.2059268541033834,
+        0.9818588997475794,
+        4.9047842991625945
+      ],
+      "sightings": 7,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "DiningTable",
+      "position": [
+        4.246441015983801,
+        0.455023131357618,
+        3.3047165514198715
+      ],
+      "sightings": 5,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Sofa",
+      "position": [
+        9.394328927037064,
+        0.4948803993664637,
+        5.062314797475524
+      ],
+      "sightings": 3,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "DiningTable",
+      "position": [
+        10.236044393505496,
+        0.22965106813477,
+        2.6829663574072287
+      ],
+      "sightings": 2,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "Box",
+      "position": [
+        0.11282951110969075,
+        0.2802250718632112,
+        3.057599225153643
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "GarbageCan",
+      "position": [
+        0.49718674267777296,
+        1.093675064007423,
+        6.850819432726332
+      ],
+      "sightings": 4,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "CounterTop",
+      "position": [
+        0.6206406551866699,
+        0.7135398101999603,
+        5.525764091178375
+      ],
+      "sightings": 5,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "CounterTop",
+      "position": [
+        0.6106415096223541,
+        0.8414564320605538,
+        5.9358954950301985
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "CounterTop",
+      "position": [
+        1.2234841512911603,
+        0.906610285843347,
+        5.177122380082683
+      ],
+      "sightings": 3,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "DiningTable",
+      "position": [
+        5.373776334761292,
+        0.008174354830415953,
+        3.3386937984448517
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Bowl",
+      "position": [
+        1.3782201014929136,
+        0.9429417369358198,
+        4.760259284564226
+      ],
+      "sightings": 3,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "DiningTable",
+      "position": [
+        4.723272805288459,
+        0.07688811295393794,
+        3.3425030797563453
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Pillow",
+      "position": [
+        9.49679987260949,
+        0.5519076370129146,
+        6.09515892371154
+      ],
+      "sightings": 5,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "RemoteControl",
+      "position": [
+        9.670965883679134,
+        0.5346057938845841,
+        4.5491081990936895
+      ],
+      "sightings": 5,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "DiningTable",
+      "position": [
+        4.039743053740508,
+        0.05353123904535484,
+        3.132322566808252
+      ],
+      "sightings": 3,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Vase",
+      "position": [
+        5.287830089349407,
+        0.8851148949131202,
+        4.293906421419989
+      ],
+      "sightings": 3,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "RemoteControl",
+      "position": [
+        6.956156345973113,
+        0.33955558995381363,
+        7.626495234530388
+      ],
+      "sightings": 2,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "Book",
+      "position": [
+        9.48058452595906,
+        0.5395114932628617,
+        6.049889616404153
+      ],
+      "sightings": 2,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "DiningTable",
+      "position": [
+        4.6234540206078005,
+        0.2663791570594217,
+        2.3871478599228433
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "DiningTable",
+      "position": [
+        4.4775431062547435,
+        0.11938253804967075,
+        3.536674867742034
+      ],
+      "sightings": 4,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Sofa",
+      "position": [
+        9.655991060155317,
+        0.5233087521493626,
+        4.539438161008657
+      ],
+      "sightings": 3,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "DiningTable",
+      "position": [
+        3.961106445333293,
+        0.03110834544978658,
+        3.6481338754038606
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "Sofa",
+      "position": [
+        9.937824872248424,
+        0.5635512275226575,
+        5.593978047370911
+      ],
+      "sightings": 2,
+      "room": "LivingRoom"
+    },
+    {
+      "cls": "DiningTable",
+      "position": [
+        3.17059739787122,
+        0.038091279912726095,
+        3.574545211662558
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    },
+    {
+      "cls": "DiningTable",
+      "position": [
+        3.336946985348539,
+        0.0438471789175604,
+        2.401613904686402
+      ],
+      "sightings": 2,
+      "room": "Kitchen"
+    }
+  ]
+}
