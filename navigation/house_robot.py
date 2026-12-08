@@ -2,11 +2,12 @@
   - explore every room, and look inside the fridge
   - open a closed door when the way to an object is blocked
   - fetch food from the fridge: open it, take the item, close it
+  - deliver to the surface that is closest to the user
 """
 import os, math
 import prior
 from skills import Robot                    # also adds localization/ to the path
-from planner import GridMap, astar, to_xz
+from planner import GridMap, astar, to_xz, to_cell
 from localizer import ObjectMap
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,6 +57,7 @@ class HouseRobot(Robot):
         # doors between two rooms of the house (not the front door)
         self.inner_doors = [d["id"] for d in self.house.get("doors", [])
                             if d.get("room0") in self.rooms and d.get("room1") in self.rooms]
+        self.prefer_near = None    # when set, choose the copy of an object closest to this point
 
     # ---------- where things are ----------
     def obj(self, oid):
@@ -159,7 +161,8 @@ class HouseRobot(Robot):
         print("Inside the fridge:", ", ".join(found) or "nothing seen")
 
     # ---------- skill: open a closed door ----------
-    def open_door(self, did):
+    def open_door(self, did, action="OpenObject"):
+        """Walk next to a door and open it (or close it with action='CloseObject')."""
         d = self.obj(did)
         dx, dy, dz = d["position"]["x"], d["position"]["y"], d["position"]["z"]
         cells = sorted(self.grid.goal_cells((dx, dz), self.cfg["reach"]),
@@ -168,12 +171,13 @@ class HouseRobot(Robot):
             if self.go(goal) is None:
                 continue
             self.look_at((dx, dy, dz))
-            ok = self.c.step(action="OpenObject", objectId=did).metadata["lastActionSuccess"]
-            if not ok:   # the door can bump into the robot: push it open anyway
-                ok = self.c.step(action="OpenObject", objectId=did, forceAction=True).metadata["lastActionSuccess"]
-            print(f"  opening the door: {'OK' if ok else 'failed'}")
+            ok = self.c.step(action=action, objectId=did).metadata["lastActionSuccess"]
+            if not ok:   # the door can bump into the robot: push it anyway
+                ok = self.c.step(action=action, objectId=did, forceAction=True).metadata["lastActionSuccess"]
+            word = "opening" if action == "OpenObject" else "closing"
+            print(f"  {word} the door: {'OK' if ok else 'failed'}")
             if ok:
-                self.snapshot("door_open.jpg")
+                self.snapshot("door.jpg")
                 self.refresh_grid()
                 return True
         return False
@@ -210,3 +214,62 @@ class HouseRobot(Robot):
             if action == "PickupObject" and target.get("inside") == "Fridge":
                 return self.fetch_from_fridge(cls)
         return super().interact(cls, action, prop)
+
+    # ---------- delivering: use the surface next to the user ----------
+    def find(self, cls):
+        """Like Robot.find, but while delivering pick the copy closest to the user."""
+        if self.prefer_near is not None:
+            copies = [o for o in self.map.confirmed() if o["cls"] == cls]
+            if copies:
+                px, pz = self.prefer_near
+                return min(copies, key=lambda o: (o["position"][0] - px) ** 2 + (o["position"][2] - pz) ** 2)
+        return super().find(cls)
+
+    def put(self, receptacle):
+        """Put the held object on the receptacle that is closest to the user."""
+        self.prefer_near = to_xz(self.home)
+        try:
+            return super().put(receptacle)
+        finally:
+            self.prefer_near = None
+
+    # ---------- skills the user can ask for directly ----------
+    def doors(self, is_open):
+        """Inner doors that are open (or closed), nearest to the robot first."""
+        a = self.meta["agent"]["position"]
+        found = [self.obj(did) for did in self.inner_doors]
+        found = [o for o in found if o and o.get("openable") and o["isOpen"] == is_open]
+        return sorted(found, key=lambda o: math.dist((o["position"]["x"], o["position"]["z"]), (a["x"], a["z"])))
+
+    def door_action(self, action):
+        """'open the door' / 'close the door': the nearest door that needs it."""
+        opening = action == "open"
+        todo = self.doors(is_open=not opening)
+        if not todo:
+            print(f"  no {'closed' if opening else 'open'} door to {action}")
+            return False
+        return self.open_door(todo[0]["objectId"], "OpenObject" if opening else "CloseObject")
+
+    def go_to_room(self, room_type):
+        """Walk to a room of the house (opening its door if it is closed)."""
+        room = next((r for r in self.house["rooms"] if r["roomType"] == room_type), None)
+        if room is None:
+            return False
+        poly = room["floorPolygon"]
+        cx = sum(p["x"] for p in poly) / len(poly)
+        cz = sum(p["z"] for p in poly) / len(poly)
+        self.ensure_reachable((cx, 0, cz))
+        spots = viewpoints(room, self.positions)
+        if not spots:
+            print(f"  can't find a way into the {room_type}")
+            return False
+        ok = self.go(to_cell(spots[0]["x"], spots[0]["z"])) is not None
+        print(f"  went to the {room_type}: now in the {self.current_room()}")
+        return ok and self.current_room() == room_type
+
+    def extra_targets(self):
+        """Things the brain may name besides objects: the rooms, the user, and doors."""
+        extra = {r["roomType"] for r in self.house["rooms"]} | {"User"}
+        if any(self.obj(d) and self.obj(d).get("openable") for d in self.inner_doors):
+            extra.add("Door")
+        return sorted(extra)

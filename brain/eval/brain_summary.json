@@ -1,0 +1,14 @@
+{
+  "accuracy": 0.88,
+  "language_accuracy": 1.0,
+  "mean_seconds": 10.7,
+  "by_category": {
+    "direct": "9/10",
+    "need": "8/12",
+    "multi": "7/8",
+    "impossible": "10/10",
+    "unclear": "5/5",
+    "chat": "5/5"
+  },
+  "n": 50
+}

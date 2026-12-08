@@ -15,7 +15,7 @@ os.chdir(os.path.join(ROOT, "navigation"))   # skills.py uses paths relative to 
 from skills import Robot
 from planner import to_xz
 
-SURFACES = ["DiningTable", "CoffeeTable", "CounterTop"]   # where we leave things for the user
+SURFACES = ["DiningTable", "CoffeeTable", "CounterTop", "Sofa"]   # where we leave things for the user
 
 
 # ---------- small helpers ----------
@@ -135,6 +135,14 @@ def run(robot, action, obj):
         return robot.switch_on(obj)
     if action == "turn_off":
         return robot.switch_off(obj)
+    if action in ("open", "close"):
+        if obj == "Door" and hasattr(robot, "door_action"):
+            return robot.door_action(action)
+        return robot.interact(obj, "OpenObject" if action == "open" else "CloseObject", "openable")
+    if action == "go":
+        if obj == "User":
+            return robot.return_home()
+        return hasattr(robot, "go_to_room") and robot.go_to_room(obj)
     return False
 
 

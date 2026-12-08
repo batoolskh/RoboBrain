@@ -17,6 +17,7 @@ sys.path.append(os.path.join(ROOT, "brain"))
 import assistant   # loads the brain + robot skills (and moves into navigation/)
 
 brain, Robot, run_action = assistant.brain, assistant.Robot, assistant.run
+from house_robot import HouseRobot   # full ProcTHOR houses (navigation/ is already on the path)
 
 app = FastAPI(title="RoboBrain API", version="0.3.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"],     # let the React app call us
@@ -54,7 +55,10 @@ def load_worker(scene):
             if robot is not None:
                 robot.close()
                 robot = None
-            r = Robot(scene=scene)
+            if scene.startswith("house_"):        # e.g. "house_69" = ProcTHOR house 69
+                r = HouseRobot(house_id=int(scene.split("_")[1]))
+            else:
+                r = Robot(scene=scene)
             r.explore()
             robot = r
         state["scene_status"] = "ready"
@@ -109,6 +113,8 @@ def chat(req: ChatRequest):
     if state["busy"]:
         raise HTTPException(409, "Robot is busy with another task")
     plan = brain.ask(req.text, found_objects())
+    targets = found_objects() + (robot.extra_targets() if hasattr(robot, "extra_targets") else [])
+    plan = brain.ask(req.text, targets)
     task = {"id": uuid.uuid4().hex[:8], "text": req.text, "reply": plan["reply"],
             "steps": [{"action": a["action"], "object": a["object"], "status": "pending"}
                       for a in plan["actions"]],
@@ -144,25 +150,40 @@ def voice(audio: UploadFile = File(...)):
     task = chat(ChatRequest(text=text))
     return {"heard": text, "language": info.language, **task}
 
+def robot_room():
+    """Which room of the house the robot is in (houses only)."""
+    if state["scene_status"] == "ready" and isinstance(robot, HouseRobot):
+        return robot.current_room()
+    return None
+
+
 @app.get("/status")
 def status():
     """Everything the frontend needs to know right now."""
     return {"busy": state["busy"], "scene": state["scene"],
             "scene_status": state["scene_status"], "error": state["error"],
             "objects": found_objects() if state["scene_status"] == "ready" else [],
+            "room": robot_room(),
             "task": state["task"]}
 
 
 @app.get("/map")
 def get_map():
-    """Objects the robot found + where the robot is."""
+    """Objects the robot found + where the robot is (+ the rooms, in a house)."""
     if state["scene_status"] != "ready":
         raise HTTPException(400, "No room ready yet")
     agent = robot.meta["agent"]
+    rooms = []
+    if isinstance(robot, HouseRobot):
+        rooms = [{"type": r["roomType"],
+                  "polygon": [[p["x"], p["z"]] for p in r["floorPolygon"]]}
+                 for r in robot.house["rooms"]]
     return {"robot": {"x": agent["position"]["x"], "z": agent["position"]["z"],
                       "rotation": agent["rotation"]["y"]},
+            "rooms": rooms,
             "objects": [{"cls": o["cls"], "position": list(o["position"]),
-                         "seen": o["sightings"]} for o in robot.map.confirmed()]}
+                         "seen": o["sightings"], "room": o.get("room"),
+                         "inside": o.get("inside")} for o in robot.map.confirmed()]}
 
 
 @app.get("/frame", response_class=Response)

@@ -4,7 +4,9 @@ OLLAMA_URL = "http://192.168.56.1:11434/api/chat"
 MODEL = "qwen3.5:4b"
 
 # action -> capability the object needs (from object_capabilities.json)
-ACTIONS = {"bring": "pickup", "water": "pickup", "turn_on": "toggle", "turn_off": "toggle"}
+ACTIONS = {"bring": "pickup", "water": "pickup", "turn_on": "toggle", "turn_off": "toggle",
+           "open": "openable", "close": "openable", "go": "room"}
+ROOM_TARGETS = ["LivingRoom", "Kitchen", "Bedroom", "Bathroom", "User"]   # "User" = come back to me
 WATER_CONTAINERS = ["Mug", "Cup"]   # what the robot can fill at the sink
 
 # Few-shot examples: teach the style, the Syrian dialect, and honesty
@@ -39,6 +41,18 @@ EXAMPLES = [
     ("جبلي الكنباية",
      {"reply": "الكنباية تقيلة كتير عليّ، ما بقدر شيلها. بدك جبلك مخدة؟",
       "actions": []}),
+
+    ("افتحلي الباب",
+     {"reply": "تكرم، رح افتحلك الباب.",
+      "actions": [{"action": "open", "object": "Door"}]}),
+
+    ("روح عالمطبخ",
+     {"reply": "ماشي، رايح عالمطبخ.",
+      "actions": [{"action": "go", "object": "Kitchen"}]}),
+
+    ("Come back to me",
+     {"reply": "On my way back to you.",
+      "actions": [{"action": "go", "object": "User"}]}),
 ]
 
 
@@ -84,6 +98,9 @@ class RobotBrain:
         with open(capabilities_file) as f:
             self.caps = json.load(f)
         self.url, self.model = url, model
+        for name in ROOM_TARGETS:                      # places the robot can walk to
+            self.caps.setdefault(name, {"room": True})
+        self.caps.setdefault("Door", {"openable": True})
 
     def allowed_actions(self, available=None):
         """action -> objects it can be done to (only objects present in the house)."""
@@ -115,6 +132,8 @@ Actions:
 - bring: pick the object up and bring it to the user
 - water: fill the container with water at the sink and bring it
 - turn_on / turn_off: switch a device on or off
+- open / close: open or close something (a door, the fridge, a laptop)
+- go: walk to a room of the house; "User" means come back to the user
 
 Objects each action works on (use ONLY these):
 {lines}
