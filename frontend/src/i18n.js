@@ -34,6 +34,7 @@ export const STRINGS = {
     today: "اليوم",
     yesterday: "أمس",
     earlier: "أقدم",
+    open: "افتح", close: "سكر", go: "روح", 
     status: {
       off: "ما في اتصال بالروبوت",
       loading: "عم يستكشف الغرفة…",
@@ -88,6 +89,7 @@ export const STRINGS = {
     today: "Today",
     yesterday: "Yesterday",
     earlier: "Earlier",
+    open: "Open", close: "Close", go: "Go to",
     status: {
       off: "Robot not connected",
       loading: "Exploring the room…",
