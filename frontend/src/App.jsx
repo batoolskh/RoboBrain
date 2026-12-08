@@ -3,6 +3,7 @@ import { loadScene, getStatus, getMap, sendChat, sendVoice, frameUrl } from "./a
 import { STRINGS, ROOMS } from "./i18n";
 import Welcome, { RobotMascot } from "./Welcome";
 import Sidebar, { Icon } from "./Sidebar";
+import SignPanel from "./SignPanel";
 import "./App.css";
 
 const STEP_ICON = { pending: "○", running: "◐", done: "✓", failed: "✕" };
@@ -134,6 +135,7 @@ export default function App() {
   const [history, setHistory] = useState(() => load("rb-history", [])); // {text, at}
   const [thinking, setThinking] = useState(false);
   const [recording, setRecording] = useState(false);
+  const [signOpen, setSignOpen] = useState(false);
   const [error, setError] = useState("");
   const recorder = useRef(null);
   const chatEnd = useRef(null);
@@ -259,12 +261,12 @@ export default function App() {
     loadScene(room).catch((e) => setError(e.message));
   };
 
-  const ask = async (msg) => {
+  const ask = async (msg, via) => {
     if (!msg.trim() || locked) return;
     setText("");
     setError("");
     remember(msg);
-    setMessages((m) => [...m, { from: "user", text: msg }]);
+    setMessages((m) => [...m, { from: "user", text: msg, via }]);
     setThinking(true);
     try {
       const task = await sendChat(msg);
@@ -374,6 +376,7 @@ export default function App() {
                       {m.from === "robot" && <span className="avatar" aria-hidden="true" />}
                       <div className="bubble" dir="auto">
                         {m.voice && <span className="voice-tag">🎤</span>}
+                        {m.via === "sign" && <span className="voice-tag">✋</span>}
                         {m.text}
                         {mSteps?.length > 0 && (
                           <ol className="steps">
@@ -411,6 +414,8 @@ export default function App() {
                   placeholder={ready ? t.placeholderReady : t.placeholderNoRoom}
                   disabled={locked}
                 />
+                <button className="mic" onClick={() => setSignOpen(true)} disabled={!ready}
+                  aria-label={lang === "ar" ? "أوامر بالإشارة" : "Sign commands"}>✋</button>
                 <button className={`mic ${recording ? "on" : ""}`} onClick={toggleMic}
                   disabled={!ready || status?.busy || thinking}
                   aria-label={recording ? t.micStop : t.micStart}>
@@ -462,6 +467,11 @@ export default function App() {
           </main>
         </div>
       </div>
+      {signOpen && (
+        <SignPanel lang={lang} disabled={locked}
+          onSend={(text) => ask(text, "sign")}
+          onClose={() => setSignOpen(false)} />
+      )}
     </>
   );
 }
