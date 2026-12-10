@@ -485,3 +485,36 @@ button, select, input { font: inherit; color: inherit; }
   .camera-panel { overflow: visible; display: grid; grid-template-columns: minmax(0, 260px) 1fr; align-items: start; }
 }
 
+/* ---------- sign commands ---------- */
+.sign-overlay { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(10, 16, 30, 0.55); }
+.sign-card { width: min(980px, 100%); max-height: 94vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+.sign-head { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.sign-head h2 { margin: 0; font-size: 18px; margin-inline-end: auto; }
+.sign-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr); gap: 18px; padding: 18px; }
+.sign-cam { position: relative; border-radius: 16px; overflow: hidden; background: #0b1322; aspect-ratio: 4 / 3; }
+.sign-cam video, .sign-cam canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.sign-status, .sign-flash, .sign-rec { position: absolute; inset-inline: 12px; padding: 8px 12px; border-radius: 10px; font-size: 14px; text-align: center; }
+.sign-status { top: 50%; transform: translateY(-50%); color: #fff; background: rgba(0, 0, 0, 0.45); }
+.sign-flash { bottom: 12px; background: var(--ok); color: #fff; font-weight: 600; }
+.sign-rec { top: 12px; inset-inline: auto 12px; background: var(--bad); color: #fff; animation: pulse 1s infinite; }
+.sign-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sign-hint { margin: 0; color: var(--muted); font-size: 14px; }
+.sign-now { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 14px; background: var(--robot-bubble); min-height: 78px; justify-content: center; }
+.sign-now strong { font-size: 22px; }
+.sign-now small { color: var(--muted); }
+.sign-bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.sign-bar span { display: block; height: 100%; background: var(--lamp); transition: width 0.1s linear; }
+.sign-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sign-list li { display: flex; flex-direction: column; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); font-size: 14px; }
+.sign-list li small { color: var(--muted); font-size: 12px; }
+.sign-list li.on { border-color: var(--lamp); background: var(--accent-soft); }
+.sign-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sign-chip { cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 14px; }
+.sign-chip small { color: var(--muted); font-size: 11.5px; }
+.sign-chip[aria-pressed="true"] { border-color: var(--lamp); background: var(--accent-soft); }
+.sign-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
+.sign-report { padding: 12px; border-radius: 14px; background: var(--robot-bubble); }
+.sign-report ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; font-size: 14px; }
+.sign-report li { display: flex; justify-content: space-between; }
+@media (max-width: 760px) { .sign-body { grid-template-columns: 1fr; } }

@@ -1,0 +1,48 @@
+// The 10 sign commands: each one sends a normal request to the robot
+export const SIGNS = [
+  { id: "book",   ar: "كتاب",           en: "Book",        request: "جيبلي الكتاب" },
+  { id: "laptop", ar: "لابتوب",         en: "Laptop",      request: "جيبلي اللابتوب" },
+  { id: "apple",  ar: "تفاحة",          en: "Apple",       request: "جيبلي تفاحة" },
+  { id: "bread",  ar: "خبز",            en: "Bread",       request: "جيبلي خبز" },
+  { id: "plate",  ar: "صحن",            en: "Plate",       request: "جيبلي صحن" },
+  { id: "water",  ar: "مي",             en: "Water",       request: "عطشان" },
+  { id: "tv_on",  ar: "شغّل التلفزيون",  en: "TV on",       request: "شغّل التلفزيون" },
+  { id: "tv_off", ar: "طفّي التلفزيون",  en: "TV off",      request: "طفّي التلفزيون" },
+  { id: "come",   ar: "تعا لعندي",      en: "Come here",   request: "تعا لعندي" },
+  { id: "door",   ar: "افتح الباب",     en: "Open door",   request: "افتحلي الباب" },
+];
+
+export const SIGN_TEXT = {
+  ar: {
+    title: "أوامر بالإشارة", use: "استخدام", teach: "تعليم", close: "إغلاق",
+    loading: "عم يجهّز الكاميرا…",
+    cameraError: "ما قدرنا نفتح الكاميرا. اسمح للمتصفح من أيقونة القفل جنب العنوان.",
+    noData: "ما في إشارات متعلّمة لسا. روح على «تعليم» وسجّل كل إشارة.",
+    showHand: "ورجي إيدك للكاميرا",
+    hold: "ثبّت الإشارة…",
+    sent: "انبعت الطلب ✓",
+    busy: "الروبوت مشغول، استنى يخلص",
+    teachHint: "اختار إشارة، ثبّت إيدك قدّام الكاميرا، واكبس «سجّل». سجّل كل إشارة 2–3 مرات بزوايا مختلفة شوي.",
+    record: "سجّل 3 ثواني", recording: "عم يسجّل…",
+    clear: "امسح عينات هالإشارة",
+    test: "اختبار الدقة", export: "تنزيل البيانات", import: "رفع بيانات",
+    samples: (n) => `${n} عينة`,
+    accuracy: (p) => `الدقة: ${p}%`,
+  },
+  en: {
+    title: "Sign commands", use: "Use", teach: "Teach", close: "Close",
+    loading: "Starting the camera…",
+    cameraError: "Couldn't open the camera. Allow it from the lock icon next to the address.",
+    noData: "No signs taught yet. Go to “Teach” and record each sign.",
+    showHand: "Show your hand to the camera",
+    hold: "Hold the sign…",
+    sent: "Request sent ✓",
+    busy: "The robot is busy, wait for it to finish",
+    teachHint: "Pick a sign, hold your hand in front of the camera, and press “Record”. Record each sign 2–3 times from slightly different angles.",
+    record: "Record 3 seconds", recording: "Recording…",
+    clear: "Delete this sign's samples",
+    test: "Test accuracy", export: "Download data", import: "Upload data",
+    samples: (n) => `${n} samples`,
+    accuracy: (p) => `Accuracy: ${p}%`,
+  },
+};
