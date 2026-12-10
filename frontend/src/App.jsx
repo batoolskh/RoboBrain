@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { loadScene, getStatus, getMap, sendChat, sendVoice, frameUrl } from "./api";
 import { STRINGS, ROOMS } from "./i18n";
-import Welcome, { RobotMascot } from "./Welcome";
 import Sidebar, { Icon } from "./Sidebar";
 import SignPanel from "./SignPanel";
 import "./App.css";
+import Splash from "./Splash";
 
 const STEP_ICON = { pending: "○", running: "◐", done: "✓", failed: "✕" };
 const FURNITURE = new Set([
@@ -123,7 +123,6 @@ export default function App() {
   const [theme, setTheme] = useState(() => load("rb-theme", systemTheme()));
   const [showMap, setShowMap] = useState(() => load("rb-map", true));
   const [sideOpen, setSideOpen] = useState(() => load("rb-side", true)); // laptop sidebar
-  const [welcome, setWelcome] = useState(firstVisit);
   const [menuOpen, setMenuOpen] = useState(false); // phone drawer
   const [status, setStatus] = useState(null);
   const [map, setMap] = useState(null);
@@ -137,6 +136,7 @@ export default function App() {
   const [recording, setRecording] = useState(false);
   const [signOpen, setSignOpen] = useState(false);
   const [error, setError] = useState("");
+  const [splash, setSplash] = useState(true);
   const recorder = useRef(null);
   const chatEnd = useRef(null);
   const inputRef = useRef(null);
@@ -317,11 +317,7 @@ export default function App() {
 
   return (
     <>
-      {welcome && (
-        <Welcome key={lang} t={t}
-          onToggleLang={() => setLang(lang === "ar" ? "en" : "ar")}
-          onStart={closeWelcome} />
-      )}
+    {splash && <Splash onDone={() => setSplash(false)} />}
 
       <div className={`shell ${sideOpen ? "" : "side-collapsed"}`}>
         <Sidebar

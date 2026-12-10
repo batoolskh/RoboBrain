@@ -1,0 +1,64 @@
+/* ===== RoboBrain splash (original logo, animated layers) ===== */
+.rb-splash {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #ffffff 45%, #f1f6fc 100%);
+  cursor: pointer; overflow: hidden;
+  transition: opacity .7s ease, transform .7s cubic-bezier(.6,0,.3,1), filter .7s ease;
+}
+.rb-splash.leaving { opacity: 0; transform: scale(1.06); filter: blur(6px); pointer-events: none; }
+
+.rb-logo { width: min(82vmin, 660px); height: auto; overflow: visible; }
+.rb-logo * { transform-box: fill-box; }
+
+/* 1) البيت والدائرة بينرسموا */
+.rb-draw { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round;
+           stroke-dasharray: 1; stroke-dashoffset: 1; }
+.rb-draw-house { stroke-width: 116; animation: rbDraw 1.4s cubic-bezier(.65,0,.35,1) .3s forwards; }
+.rb-draw-ring  { stroke-width: 96; animation: rbDraw 1.7s cubic-bezier(.65,0,.35,1) .1s forwards; }
+@keyframes rbDraw { to { stroke-dashoffset: 0; } }
+
+
+/* 2) الروبوت بيطلع من تحت بنطّة */
+.rb-robot { opacity: 0; transform-origin: 50% 100%;
+            animation: rbRise 1s cubic-bezier(.2,1.35,.4,1) 1.05s forwards; }
+@keyframes rbRise {
+  0%   { opacity: 0; transform: translateY(150px) scale(.88); }
+  55%  { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+/* بيميّل كأنه عم يسلّم */
+.rb-wave { transform-origin: 45% 100%; animation: rbWave 1.3s ease-in-out 2.15s 1; }
+@keyframes rbWave { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-4deg); } 65% { transform: rotate(2.5deg); } }
+
+/* العيون: مطفية بالأول، بتضوي برجفة، وبعدين بيرمش كل شوي */
+.rb-lids { opacity: 1; animation: rbEyesOn .6s steps(1, end) 1.85s forwards, rbBlink 4.2s ease 3.4s infinite; }
+@keyframes rbEyesOn { 0% { opacity: 1; } 20% { opacity: 0; } 40% { opacity: .85; } 60%,100% { opacity: 0; } }
+@keyframes rbBlink { 0%,100% { opacity: 0; } 2.5% { opacity: 1; } 5% { opacity: 0; } }
+
+/* البيت الصغير بيطلع عإيده وبيطفو */
+.rb-mini { opacity: 0; transform-origin: 50% 100%;
+           animation: rbPop .65s cubic-bezier(.3,1.7,.5,1) 2.45s forwards, rbFloat 2.8s ease-in-out 3.2s infinite; }
+@keyframes rbPop { from { opacity: 0; transform: scale(0) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes rbFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.rb-spark { opacity: 0; transform-origin: 0% 100%;
+            animation: rbSpark .5s cubic-bezier(.3,1.6,.5,1) 2.9s forwards, rbTwinkle 1.4s ease-in-out 3.5s infinite; }
+@keyframes rbSpark { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes rbTwinkle { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* 3) الاسم بيطلع من الضباب مع لمعة */
+.rb-word { opacity: 0; animation: rbTitle .9s cubic-bezier(.2,.9,.3,1) 2.75s forwards; }
+@keyframes rbTitle { from { opacity: 0; transform: translateY(36px); filter: blur(10px); }
+                     to   { opacity: 1; transform: none; filter: blur(0); } }
+.rb-shine { animation: rbShine 1.1s ease-in-out 3.6s forwards; }
+@keyframes rbShine { to { transform: translateX(1000px); } }
+.rb-tag { opacity: 0; animation: rbFade .8s ease 3.35s forwards; }
+@keyframes rbFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.rb-skip { position: absolute; bottom: 26px; left: 0; right: 0; text-align: center;
+           font: 500 13px "Segoe UI", Tahoma, sans-serif; color: #8a96ab;
+           opacity: 0; animation: rbFade .6s ease 3.9s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-splash *, .rb-splash { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+}
